@@ -252,7 +252,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
   <div class="header">
     <div>
       <h1>오픈케어 서브3 윈터마라톤 100일 프로젝트</h1>
-      <div class="sub">⏱ 풀코스 예상 기록 2시간 55분 ➔ 목표 페이스 적응 기반 풀코스 기록 단축 (서브3)</div>
+      <div class="sub">풀코스 예상기록 서브3 목표페이스 적응기반 풀코스 기록단축</div>
     </div>
     <div class="stats">
       <div class="stat"><span class="num">105</span><span class="lbl">총 훈련일</span></div>
@@ -272,7 +272,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
     <div class="item"><span class="dot" style="background:var(--prep-gray)"></span>준비 기간 (12/7 ~ 12/10, 4~7일차)</div>
     <div class="item"><span class="dot" style="background:var(--track-red)"></span>본훈련 직진 (12/11 ~ 3/20)</div>
     <div class="item"><span class="dot" style="background:var(--rest-blue)"></span>지정 휴식일</div>
-    <div class="item"><span class="dot" style="background:var(--lane-gold)"></span>D-DAY 풀코스 레이스 (3/21)</div>
+    <div class="item"><span class="dot" style="background:var(--lane-gold)"></span>D-DAY 동아마라톤 (3/21) · 대구마라톤 (2/28)</div>
   </div>
 
   <div id="calendarContainer"></div>
@@ -395,7 +395,7 @@ const CORE_PROGRAM = {
 };
 const DDAY_INFO = {
   stars: 5,
-  title: "🏃‍♂️ 본 대회 D-DAY: 풀코스 레이스! 서브3 도전!",
+  title: "🏃‍♂️ 본 대회 D-DAY: 동아마라톤 서브3 도전!",
   summary: "★ 100일 프로젝트 완결 실전 레이스 오퍼레이션 가이드 ★\n\n1. 기상 직후: 상체 스트레칭 영상보기 https://youtu.be/Tnbx4VaCXrs\n2. 레이스 전 워밍업 프로그램:\n  - 스탠딩 레그레이즈업 200회 및 바디모빌리티A\n  - 워밍업 러닝 17분 (1km 페이스 6'30\" ~ 7'30\") → 워밍업 러닝 후 바로 100m Dash 실시\n  - 100m Dash(25초) + 휴식 40초 × 3라운드\n  - 바디 모빌리티B 영상보기 https://cafe.naver.com/teamfca/106663\n  - 휴식 및 화장실, 장비 점검\n3. 대회 출발 15~20분 전까지:\n  - (팔치기(100) 30초 + 휴식 30초) × 3~5라운드 영상보기 https://cafe.naver.com/teamfca/114776\n  - 가벼운 스트레칭을 해도 좋습니다.\n4. 대회 출발선 이동\n\n도전! 오픈케어!!!"
 };
 
@@ -759,9 +759,12 @@ document.getElementById('modalOverlay').addEventListener('click', (e) => {
   if (e.target.id === 'modalOverlay') closeModal();
 });
 (function() {
-  const races = [{ id: 'dday1', date: '2027-03-21' }];
+  const races = [
+    { id: 'dday1', date: '2027-02-28' },
+    { id: 'dday2', date: '2027-03-21' },
+  ];
   const today = new Date(); today.setHours(0,0,0,0);
-  const names = ['풀코스'];
+  const names = ['대구마라톤', '동아마라톤'];
   const text = races.map((r, i) => {
     const diff = Math.round((new Date(r.date) - today) / (1000 * 60 * 60 * 24));
     const d = diff > 0 ? 'D-' + diff : diff === 0 ? 'D-DAY' : 'D+' + Math.abs(diff);
