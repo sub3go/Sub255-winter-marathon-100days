@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:title" content="오픈케어 서브255 윈터마라톤 100일 프로젝트">
-<meta property="og:description" content="서브255 풀코스(2시간 55분) 기록 단축을 위한 100일 훈련 플랜">
+<meta property="og:description" content="서브255(2시간 55분) 풀코스 기록 단축을 위한 100일 훈련 플랜">
 <meta property="og:url" content="https://sub3go.github.io/winter-marathon-100days/">
 <title>오픈케어 서브255 윈터마라톤 100일 프로젝트</title>
 <style>
@@ -244,6 +244,18 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
   .modal h2 { font-size: 17px; }
   .modal .m-body { font-size: 13px; padding: 14px; }
 }
+
+/* 마일리지 표시 */
+.cell .km { font-size: 10px; font-weight: 700; color: var(--ink-soft); margin-top: 2px; font-family: var(--mono); }
+.month-title .km-total { font-size: 12px; font-weight: 700; color: var(--ink-soft); font-family: var(--mono); background: var(--paper-dim); border: 1px solid var(--line); padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.modal .m-km { font-size: 13px; font-weight: 700; color: var(--track-red); margin: -8px 0 14px; font-family: var(--mono); }
+.km-note { font-size: 12px; color: var(--ink-soft); margin: -20px 0 28px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .cell .km { font-size: 11px; min-width: 52px; text-align: right; margin-top: 0; }
+  .month-title { flex-wrap: wrap; row-gap: 6px; }
+  .km-note { margin: -8px 0 16px; }
+}
+.header h1 .accent { color: var(--track-red); }
 </style>
 </head>
 <body>
@@ -251,8 +263,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
 
   <div class="header">
     <div>
-  <h1>오픈케어 서브<span style="color:var(--track-red)">255</span> 윈터마라톤 100일 프로젝트</h1>
-      <div class="sub">풀코스 예상기록 서255 목표페이스 적응기반 풀코스 기록단축</div>
+      <h1>오픈케어 서브<span class="accent">255</span> 윈터마라톤 100일 프로젝트</h1>
+      <div class="sub">풀코스 예상기록 서브255 목표페이스 적응기반 풀코스 기록단축</div>
     </div>
     <div class="stats">
       <div class="stat"><span class="num">105</span><span class="lbl">총 훈련일</span></div>
@@ -275,6 +287,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
     <div class="item"><span class="dot" style="background:var(--lane-gold)"></span>D-DAY 동아마라톤 (3/21) · 대구마라톤 (2/28)</div>
   </div>
 
+  <div class="km-note">※ 거리는 훈련 내용에서 계산한 추정치입니다. (시간 기준 러닝은 페이스 범위의 중간값으로 환산, 휴식 중 걷기 제외, 실제와 ±5~10% 차이 가능)</div>
+
   <div id="calendarContainer"></div>
 
 </div>
@@ -286,6 +300,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
     <span class="m-badge" id="mBadge"></span>
     <h2 id="mTitle"></h2>
     <div class="m-stars" id="mStars"></div>
+    <div class="m-km" id="mKm"></div>
     <div class="m-body" id="mBody"></div>
   </div>
 </div>
@@ -393,6 +408,9 @@ const CORE_PROGRAM = {
   99: { stars: 0, title: "에어로빅 60분 (A레벨)", summary: "• 기상 후 보강: 상체스트레칭 영상보기 https://youtu.be/Tnbx4VaCXrs\n• 보강 A: 바디 모빌리티A 영상보기 https://youtu.be/P3qkRK9RUWw\n• 에어로빅 러닝 60분 (A레벨):\n  - 10분 => 1000m 5분 40초 페이스\n  - 10분 => 1000m 5분 20초 페이스\n  - 10분 => 1000m 5분 00초 페이스\n  - 10분 => 1000m 4분 40초 페이스\n  - 20분 => 1000m 4분 30초 페이스\n• 스트레칭: 정적스트레칭 영상보기 https://cafe.naver.com/teamfca/114672" },
   100: { stars: 0, title: "레이스 전야 에어로빅 30분 + 컨디셔닝", summary: "• 기상 후 보강: 상체스트레칭 영상보기 https://youtu.be/Tnbx4VaCXrs\n• 보강 A: 바디 모빌리티A 영상보기 https://youtu.be/P3qkRK9RUWw\n• 에어로빅 러닝 30분:\n  - 10분 => 1000m 5분 45초 페이스\n  - 10분 => 1000m 5분 30초 페이스\n  - 10분 => 1000m 5분 15초 페이스\n  => 휴식 5분\n• 메인: 컨디셔닝 1000m × 1R\n  - 400m: 1분 34초\n  => 휴식 5분\n• 가이드: 400m 구간 페이스로 정해진 거리까지 달리세요.\n• 쿨다운: 5분 (1km 페이스 8'00\" ~ 9'00\")\n• 스트레칭: 정적스트레칭 영상보기 https://cafe.naver.com/teamfca/114672\n• 가이드: 완료 후 즉시 충분한 수면. 내일을 위해 컨디션 최상으로 유지." }
 };
+const MILEAGE = {"1": 13.6, "2": 11.9, "3": 11.6, "4": 14.6, "5": 11.1, "6": 14.8, "7": 5.8, "8": 9.9, "9": 11.4, "10": 15.1, "11": 5.8, "12": 11.1, "13": 13.1, "14": 0.0, "15": 15.0, "16": 7.4, "17": 19.1, "18": 11.2, "19": 9.8, "20": 17.4, "21": 0.0, "22": 7.6, "23": 15.0, "24": 12.7, "25": 5.8, "26": 11.6, "27": 17.0, "28": 8.0, "29": 0.0, "30": 9.8, "31": 27.1, "32": 7.0, "33": 12.6, "34": 13.4, "35": 0.0, "36": 15.0, "37": 11.4, "38": 16.1, "39": 0.0, "40": 11.6, "41": 13.4, "42": 11.2, "43": 17.0, "44": 8.4, "45": 33.5, "46": 12.3, "47": 0.0, "48": 10.1, "49": 6.2, "50": 18.6, "51": 5.6, "52": 14.7, "53": 17.0, "54": 0.0, "55": 0.0, "56": 17.1, "57": 0.0, "58": 7.2, "59": 25.2, "60": 5.8, "61": 10.0, "62": 11.4, "63": 10.4, "64": 7.6, "65": 7.7, "66": 23.0, "67": 5.8, "68": 8.3, "69": 18.7, "70": 12.8, "71": 7.1, "72": 8.4, "73": 41.4, "74": 11.2, "75": 5.8, "76": 13.1, "77": 11.2, "78": 8.8, "79": 7.0, "80": 24.3, "81": 5.6, "82": 10.2, "83": 9.8, "84": 7.7, "85": 11.7, "86": 7.5, "87": 18.6, "88": 10.9, "89": 18.1, "90": 15.7, "91": 9.3, "92": 11.2, "93": 7.8, "94": 14.5, "95": 18.9, "96": 9.3, "97": 16.6, "98": 0.0, "99": 12.2, "100": 7.1};  // 본훈련/준비 일차별 추정 거리(km)
+const DDAY_KM = 42.195;
+
 const DDAY_INFO = {
   stars: 5,
   title: "🏃‍♂️ 본 대회 D-DAY: 동아마라톤 서브3 도전!",
@@ -595,7 +613,11 @@ function buildCalendar() {
     else if (mKey === "2027-03") badgeHtml = '<span class="badge bg-main">후반 테이퍼링 ➔ 대회</span>';
     else badgeHtml = '<span class="badge bg-main">본프로그램 직진구간</span>';
 
-    monthBlock.innerHTML = `<h3 class="month-title">${year}년 ${parseInt(month)}월 ${badgeHtml}</h3>`;
+    const monthEntries = SCHEDULE.filter(s => s.date.startsWith(mKey));
+    const monthKm = monthEntries.reduce((a, s) => a + (s.phase === 'dday' ? DDAY_KM : (MILEAGE[s.programDay] || 0)), 0);
+    const monthHasRace = monthEntries.some(s => s.phase === 'dday');
+    const kmBadge = `<span class="km-total">월 합계 약 ${Math.round(monthKm)}km${monthHasRace ? ' (대회 포함)' : ''}</span>`;
+    monthBlock.innerHTML = `<h3 class="month-title">${year}년 ${parseInt(month)}월 ${badgeHtml} ${kmBadge}</h3>`;
 
     const grid = document.createElement('div');
     grid.className = 'cal-grid';
@@ -641,6 +663,8 @@ function buildCalendar() {
         }
         tagLabel = entry.phase === "prep" ? `준비 ${entry.programDay}일` : `${entry.programDay}일차`;
       }
+
+      const dayKm = entry.phase === 'dday' ? DDAY_KM : (MILEAGE[entry.programDay] || 0);
 
       // 토요일에 다음주 미리 공개: 이번주 일요일 + 다음주 7일치
       const today = new Date(); today.setHours(0,0,0,0);
@@ -691,10 +715,11 @@ function buildCalendar() {
           </div>
           <div class="title">${dayContent.title}</div>
           ${starText ? `<div class="stars">${starText}</div>` : ''}
+          ${dayKm > 0.5 ? `<div class="km">약 ${dayKm.toFixed(1)}km</div>` : ''}
           ${isHighIntensity && dayContent.stars === 5 ? '<div class="intensity-badge">🔥 HIGH</div>' : ''}
           ${isHighIntensity && dayContent.stars === 4 ? '<div class="intensity-badge">⚡ KEY</div>' : ''}
         `;
-        cell.addEventListener('click', () => openModal(dateISO, entry.phase, entry.programDay, dayContent));
+        cell.addEventListener('click', () => openModal(dateISO, entry.phase, entry.programDay, dayContent, undefined, dayKm));
       }
       grid.appendChild(cell);
     }
@@ -705,7 +730,7 @@ function buildCalendar() {
 }
 
 // 4. 모달 오퍼레이션 함수 컨트롤
-function openModal(dateISO, phase, progDay, content, badgeOverride) {
+function openModal(dateISO, phase, progDay, content, badgeOverride, km) {
   const d = new Date(dateISO + 'T00:00:00');
   const dateStr = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEKDAYS[d.getDay()]})`;
   
@@ -727,6 +752,7 @@ function openModal(dateISO, phase, progDay, content, badgeOverride) {
   }
 
   document.getElementById('mTitle').textContent = content.title;
+  document.getElementById('mKm').textContent = km > 0.5 ? '추정 거리 약 ' + km.toFixed(1) + 'km' : '';
   const starsEl = document.getElementById('mStars');
   if (content.stars >= 4) {
     starsEl.className = 'm-stars high';
